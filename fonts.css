@@ -1,0 +1,5 @@
+/* Self-hosted faces: no request to Google Fonts, so no visitor data leaves the site for type. */
+@font-face { font-family: "Radio Canada Big"; src: url("./fonts/radio-canada-big-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Radio Canada Big"; src: url("./fonts/radio-canada-big-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Radio Canada"; src: url("./fonts/radio-canada-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Radio Canada"; src: url("./fonts/radio-canada-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
