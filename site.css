@@ -128,7 +128,7 @@ html:not(.js) .panel__name { display: block; grid-column: 1 / -1; margin-bottom:
 /* ---------- partners: a band moving left to right; a still wall without script or with reduced motion ---------- */
 .marquee { width: 100%; max-width: var(--container); margin: var(--space-2xl) auto 0; padding-inline: var(--gutter); }
 .partners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.partners li { display: flex; align-items: center; justify-content: center; min-height: 128px; padding: var(--space-md); background: var(--color-paper-2); }
+.partners li { display: flex; align-items: center; justify-content: center; min-height: 128px; padding: var(--space-md); background: var(--color-paper); }
 .partners img { width: 100%; max-width: 240px; height: auto; mix-blend-mode: multiply; }
 .partners[aria-hidden] { display: none; }
 .partners__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--gap-columns); margin-top: var(--space-lg); }
@@ -142,7 +142,6 @@ html:not(.js) .panel__name { display: block; grid-column: 1 / -1; margin-bottom:
   .is-running .partners { display: flex; flex: none; padding-right: var(--gap-columns); }
   .is-running .partners li { flex: none; width: 272px; }
   .marquee.is-paused .marquee__track { animation-play-state: paused; }
-  @media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } }
   @media (max-width: 40rem) { .is-running .partners li { width: 184px; min-height: 96px; } .marquee__track { animation-duration: 50s; } }
 }
 @keyframes partners-band { from { transform: translateX(-50%); } to { transform: translateX(0); } }
