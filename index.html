@@ -156,6 +156,8 @@
 <section class="section" id="partner" aria-labelledby="partner-title">
   <div class="container g12">
     <div class="head"><h2 id="partner-title">Banken und Versicherer im Hintergrund.</h2></div>
+  </div>
+  <div class="marquee" data-marquee>
     <ul class="partners" aria-label="Produktpartner der Vion, eine Auswahl">
       <li><img src="./img/partner/bawag.jpg" width="360" height="120" alt="BAWAG P.S.K." loading="lazy"></li>
       <li><img src="./img/partner/bank-austria.jpg" width="360" height="120" alt="UniCredit Bank Austria" loading="lazy"></li>
@@ -170,8 +172,11 @@
       <li><img src="./img/partner/cp.jpg" width="360" height="120" alt="C&amp;P" loading="lazy"></li>
       <li><img src="./img/partner/anadi-bank.jpg" width="360" height="120" alt="Anadi Bank" loading="lazy"></li>
       <li><img src="./img/partner/hypo-noe.jpg" width="360" height="120" alt="HYPO NOE Gruppe" loading="lazy"></li>
-      <li class="partners__note">Produktpartner der Vion, eine Auswahl. Die Angebote sind Leistungen dieser Partner.</li>
     </ul>
+  </div>
+  <div class="container partners__foot">
+    <p class="partners__note">Produktpartner der Vion, eine Auswahl. Die Angebote sind Leistungen dieser Partner.</p>
+    <button class="partners__pause" type="button" data-marquee-pause hidden>Band anhalten</button>
   </div>
 </section>
 
@@ -269,6 +274,27 @@
       const t = document.getElementById(a.dataset.open);
       if (t) select(t, false);
     }));
+  });
+
+  // Partner band: the list is doubled for a seamless loop; without script or with reduced motion it stays a wall.
+  document.querySelectorAll('[data-marquee]').forEach((band) => {
+    const list = band.querySelector('ul');
+    list.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.removeAttribute('aria-label');
+    copy.querySelectorAll('img').forEach((i) => { i.alt = ''; });
+    const track = document.createElement('div');
+    track.className = 'marquee__track';
+    list.replaceWith(track);
+    track.append(list, copy);
+    band.classList.add('is-running');
+    const btn = document.querySelector('[data-marquee-pause]');
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const paused = band.classList.toggle('is-paused');
+      btn.textContent = paused ? 'Band starten' : 'Band anhalten';
+    });
   });
 
   // Booking: the Google calendar loads only after a click (two-click consent). Paste the booking page URL into data-calendar-url.
