@@ -128,12 +128,12 @@
         <p class="panel__name">Edelmetalle</p>
         <div class="panel__stage">
           <div class="panel__film film" data-film="./video/edelmetalle.mp4">
-            <img src="./img/edelmetalle.jpg" width="960" height="720" alt="Goldbarren in Reihen" loading="lazy">
+            <img src="./img/edelmetalle.jpg" width="960" height="720" alt="Goldbarren in Nahaufnahme" loading="lazy">
           </div>
           <p class="panel__say">Gold als Absicherung, nicht als Wette.</p>
         </div>
         <ul class="panel__list">
-          <li><b>Absicherung</b><span>Ein Gegengewicht zum Kapitalmarkt, denn Gold läuft oft gegenläufig zu Aktien.</span></li>
+          <li><b>Absicherung</b><span>Gold gilt als Krisenwährung und Schutz vor Inflation.</span></li>
           <li><b>Anteil</b><span>Wie viel Edelmetall zu Ihrem Vermögen passt.</span></li>
           <li><b>Verwahrung</b><span>Zu Hause oder über die Bank verwahrt, das Gold bleibt Ihr Eigentum.</span></li>
         </ul>
@@ -292,12 +292,11 @@
     }));
   });
 
-  // Films: self-hosted, silent loops on wide screens; each starts when it comes near and pauses while its panel is hidden.
-  // Phones, reduced motion and data saver keep the stills.
+  // Films: self-hosted, silent loops on every screen; each starts when it comes near and pauses while its panel is hidden or out of view.
+  // Reduced motion and data saver keep the stills.
   {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-    const wide = matchMedia('(min-width: 60.01rem)').matches;
-    const boxes = calm || !wide ? [] : [...document.querySelectorAll('[data-film]')];
+    const boxes = calm ? [] : [...document.querySelectorAll('[data-film]')];
     const near = new Set();
     const shown = (box) => !box.closest('[hidden]');
     const sync = () => boxes.forEach((box) => {
@@ -306,6 +305,7 @@
         if (!v) {
           v = document.createElement('video');
           v.muted = true; v.loop = true; v.playsInline = true;
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto';
           v.setAttribute('aria-hidden', 'true');
           v.tabIndex = -1;
           v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
@@ -316,7 +316,7 @@
       } else if (v) v.pause();
     });
     if (boxes.length && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); sync(); }, { rootMargin: '300px 0px' });
+      const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); sync(); }, { rootMargin: '200px 0px' });
       boxes.forEach((b) => io.observe(b));
       document.addEventListener('panelchange', sync);
     }
