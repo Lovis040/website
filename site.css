@@ -51,13 +51,27 @@ a:hover { color: var(--color-mark); }
 .nav__links { display: flex; align-items: center; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
 .nav__links a:not(.btn) { font-size: var(--text-md); font-weight: 500; text-decoration: none; white-space: nowrap; }
 .nav__links a:not(.btn):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+/* language switch: the current language in ink, the other one a muted link */
+.lang { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-md); font-weight: 500; }
+.lang span + a::before, .lang a + span::before { content: "/"; margin-right: var(--space-xs); color: var(--color-muted); }
+.lang [aria-current] { color: var(--color-ink); }
+.nav__links .lang a { color: var(--color-muted); text-decoration: none; }
+.nav__links .lang a:hover { color: var(--color-ink); }
 /* the nav runs the full width: the name in one line at the left edge, links and booking together at the right */
 .nav .container { max-width: none; }
 .nav .wordmark { grid-auto-flow: column; column-gap: 0.3em; font-size: var(--text-2xl); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
 @media (max-width: 60rem) {
-  .nav__links li:not(:last-child) { display: none; }
+  .nav__links li:not(:last-child):not(.lang) { display: none; }
   .nav .wordmark { font-size: var(--text-xl); }
   .nav__links .btn { min-height: 44px; padding: 0 var(--space-md); }
+}
+/* phones: only the other language shows, so name, switch and booking fit on one line */
+@media (max-width: 40rem) {
+  .nav__in { gap: var(--space-md); }
+  .nav__links { gap: var(--space-md); }
+  .lang [aria-current] { display: none; }
+  .lang span + a::before, .lang a + span::before { content: none; }
+  .nav__links .btn { padding: 0 var(--space-sm); font-size: var(--text-sm); }
 }
 
 /* ---------- jump targets: content starts just below the 80px nav, nothing of the previous section shows ---------- */
