@@ -226,7 +226,10 @@ html:not(.js) .panel__name { display: block; grid-column: 1 / -1; margin-bottom:
 .book__load a { font-size: var(--text-sm); }
 .book__help { min-height: 1lh; }
 .book__help a { color: inherit; }
-.book__frame { width: 100%; min-height: 640px; border: 0; background: var(--color-paper); }
+/* the whole booking page fits without scrolling inside the frame: Google stacks its layout below about 600px width */
+.book__body { container-type: inline-size; }
+.book__frame { display: block; width: 100%; height: 1600px; border: 0; background: var(--color-paper); }
+@container (min-width: 600px) { .book__frame { height: 900px; } }
 
 /* ---------- footer: index columns ---------- */
 .foot { padding-block: var(--section-gap-s) var(--space-2xl); }
